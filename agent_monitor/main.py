@@ -1,0 +1,29 @@
+"""
+agent_monitor - main module
+"""
+from typing import Any, Optional, Dict
+
+
+class Config:
+    """configuration"""
+    
+    def __init__(self, **kwargs):
+        self.options = kwargs
+    
+    def get(self, key: str, default=None):
+        return self.options.get(key, default)
+
+
+def run(config: Optional[Config] = None) -> Dict[str, Any]:
+    """main entry point"""
+    cfg = config or Config()
+    return {"status": "ok", "version": "0.1.0"}
+
+
+def main():
+    result = run()
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
