@@ -27,3 +27,10 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def load_json(path):
+    """load json file"""
+    import json
+    with open(path) as f:
+        return json.load(f)
