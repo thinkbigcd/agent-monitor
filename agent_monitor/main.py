@@ -34,3 +34,10 @@ def load_json(path):
     import json
     with open(path) as f:
         return json.load(f)
+
+
+def load_json(path):
+    """load json file"""
+    import json
+    with open(path) as f:
+        return json.load(f)
