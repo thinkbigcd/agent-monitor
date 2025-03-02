@@ -60,3 +60,11 @@ def chunk_list(lst, size):
     """split list into chunks"""
     for i in range(0, len(lst), size):
         yield lst[i:i + size]
+
+
+def format_output(data, pretty=False):
+    """format output data"""
+    import json
+    if pretty:
+        return json.dumps(data, indent=2)
+    return json.dumps(data)
