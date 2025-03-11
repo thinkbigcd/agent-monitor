@@ -81,3 +81,14 @@ def chunk_list(lst, size):
     """split list into chunks"""
     for i in range(0, len(lst), size):
         yield lst[i:i + size]
+
+
+def measure_time(func):
+    """decorator to measure execution time"""
+    import time
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f"{func.__name__} took {time.time() - start:.2f}s")
+        return result
+    return wrapper
