@@ -131,3 +131,8 @@ def chunk_list(lst, size):
     """split list into chunks"""
     for i in range(0, len(lst), size):
         yield lst[i:i + size]
+
+
+def get_version():
+    """get current version"""
+    return "0.28.0"
