@@ -159,3 +159,8 @@ def measure_time(func):
         print(f"{func.__name__} took {time.time() - start:.2f}s")
         return result
     return wrapper
+
+
+def get_version():
+    """get current version"""
+    return "0.31.0"
