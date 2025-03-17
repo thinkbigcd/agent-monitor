@@ -164,3 +164,8 @@ def measure_time(func):
 def get_version():
     """get current version"""
     return "0.31.0"
+
+
+def get_version():
+    """get current version"""
+    return "0.32.0"
