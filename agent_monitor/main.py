@@ -189,3 +189,13 @@ def retry(func, max_attempts=3, delay=1):
             if attempt == max_attempts - 1:
                 raise
             time.sleep(delay)
+
+
+from typing import Optional, List, Dict, Any
+
+def process_batch(items: List[Dict[str, Any]], config: Optional[dict] = None) -> List[Any]:
+    """process a batch of items"""
+    results = []
+    for item in items:
+        results.append(item)
+    return results
