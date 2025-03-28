@@ -199,3 +199,15 @@ def process_batch(items: List[Dict[str, Any]], config: Optional[dict] = None) ->
     for item in items:
         results.append(item)
     return results
+
+
+def retry(func, max_attempts=3, delay=1):
+    """retry a function"""
+    import time
+    for attempt in range(max_attempts):
+        try:
+            return func()
+        except Exception as e:
+            if attempt == max_attempts - 1:
+                raise
+            time.sleep(delay)
