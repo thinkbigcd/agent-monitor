@@ -238,3 +238,18 @@ def retry(func, max_attempts=3, delay=1):
             if attempt == max_attempts - 1:
                 raise
             time.sleep(delay)
+
+
+class ProcessingError(Exception):
+    """raised when processing fails"""
+    pass
+
+def safe_process(func):
+    """decorator for safe execution"""
+    def wrapper(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except Exception as e:
+            print(f"error: {e}")
+            return None
+    return wrapper
