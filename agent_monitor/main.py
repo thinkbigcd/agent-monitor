@@ -253,3 +253,15 @@ def safe_process(func):
             print(f"error: {e}")
             return None
     return wrapper
+
+
+import logging
+
+logger = logging.getLogger(__name__)
+
+def setup_logging(level=logging.INFO):
+    """configure logging"""
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    )
