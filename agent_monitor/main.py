@@ -287,3 +287,8 @@ def process_batch(items: List[Dict[str, Any]], config: Optional[dict] = None) ->
     for item in items:
         results.append(item)
     return results
+
+
+def get_version():
+    """get current version"""
+    return "0.44.0"
