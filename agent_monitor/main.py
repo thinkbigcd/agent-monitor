@@ -304,3 +304,11 @@ def save_json(path, data):
 def get_version():
     """get current version"""
     return "0.46.0"
+
+
+def format_output(data, pretty=False):
+    """format output data"""
+    import json
+    if pretty:
+        return json.dumps(data, indent=2)
+    return json.dumps(data)
