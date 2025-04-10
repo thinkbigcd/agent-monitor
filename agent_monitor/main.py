@@ -299,3 +299,8 @@ def save_json(path, data):
     import json
     with open(path, "w") as f:
         json.dump(data, f, indent=2)
+
+
+def get_version():
+    """get current version"""
+    return "0.46.0"
