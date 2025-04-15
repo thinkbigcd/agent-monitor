@@ -338,3 +338,10 @@ def retry(func, max_attempts=3, delay=1):
             if attempt == max_attempts - 1:
                 raise
             time.sleep(delay)
+
+
+def save_json(path, data):
+    """save data to json file"""
+    import json
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2)
