@@ -363,3 +363,18 @@ def _validate_input(self, data):
     if data is None:
         raise ValueError("data cannot be none")
     return True
+
+
+class ProcessingError(Exception):
+    """raised when processing fails"""
+    pass
+
+def safe_process(func):
+    """decorator for safe execution"""
+    def wrapper(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except Exception as e:
+            print(f"error: {e}")
+            return None
+    return wrapper
