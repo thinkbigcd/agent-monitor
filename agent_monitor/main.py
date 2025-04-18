@@ -356,3 +356,10 @@ def measure_time(func):
         print(f"{func.__name__} took {time.time() - start:.2f}s")
         return result
     return wrapper
+
+
+def _validate_input(self, data):
+    """validate input data before processing"""
+    if data is None:
+        raise ValueError("data cannot be none")
+    return True
