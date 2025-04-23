@@ -394,3 +394,11 @@ def measure_time(func):
         print(f"{func.__name__} took {time.time() - start:.2f}s")
         return result
     return wrapper
+
+
+def format_output(data, pretty=False):
+    """format output data"""
+    import json
+    if pretty:
+        return json.dumps(data, indent=2)
+    return json.dumps(data)
