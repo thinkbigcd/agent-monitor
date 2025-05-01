@@ -470,3 +470,15 @@ def format_output(data, pretty=False):
     if pretty:
         return json.dumps(data, indent=2)
     return json.dumps(data)
+
+
+# refactored in v66
+DEFAULTS = {
+    "timeout": 30,
+    "retries": 3,
+    "batch_size": 100,
+}
+
+def get_config(key: str, default=None):
+    """get config value"""
+    return DEFAULTS.get(key, default)
