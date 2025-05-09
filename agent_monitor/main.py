@@ -525,3 +525,10 @@ def retry(func, max_attempts=3, delay=1):
             if attempt == max_attempts - 1:
                 raise
             time.sleep(delay)
+
+
+def load_json(path):
+    """load json file"""
+    import json
+    with open(path) as f:
+        return json.load(f)
