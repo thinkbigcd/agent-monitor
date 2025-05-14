@@ -581,3 +581,10 @@ DEFAULTS = {
 def get_config(key: str, default=None):
     """get config value"""
     return DEFAULTS.get(key, default)
+
+
+def load_json(path):
+    """load json file"""
+    import json
+    with open(path) as f:
+        return json.load(f)
