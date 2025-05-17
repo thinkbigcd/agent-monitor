@@ -595,3 +595,10 @@ def load_json(path):
     import json
     with open(path) as f:
         return json.load(f)
+
+
+def _validate_input(self, data):
+    """validate input data before processing"""
+    if data is None:
+        raise ValueError("data cannot be none")
+    return True
