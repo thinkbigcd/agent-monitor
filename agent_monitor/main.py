@@ -602,3 +602,9 @@ def _validate_input(self, data):
     if data is None:
         raise ValueError("data cannot be none")
     return True
+
+
+def chunk_list(lst, size):
+    """split list into chunks"""
+    for i in range(0, len(lst), size):
+        yield lst[i:i + size]
