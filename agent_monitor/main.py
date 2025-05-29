@@ -618,3 +618,10 @@ def process_batch(items: List[Dict[str, Any]], config: Optional[dict] = None) ->
     for item in items:
         results.append(item)
     return results
+
+
+def _validate_input(self, data):
+    """validate input data before processing"""
+    if data is None:
+        raise ValueError("data cannot be none")
+    return True
