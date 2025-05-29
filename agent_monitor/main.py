@@ -637,3 +637,9 @@ def setup_logging(level=logging.INFO):
         level=level,
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
     )
+
+
+def chunk_list(lst, size):
+    """split list into chunks"""
+    for i in range(0, len(lst), size):
+        yield lst[i:i + size]
